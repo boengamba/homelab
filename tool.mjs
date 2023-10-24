@@ -10,3 +10,15 @@ export function validate(devices) {
   return devices;
 }
 
+export function report(devices) {
+  const roles = new Map();
+  const withoutRestore = [];
+  for (const device of validate(devices)) {
+    const group = roles.get(device.role) || [];
+    group.push(device.id);
+    roles.set(device.role, group);
+    if (!device.restore) withoutRestore.push(device.id);
+  }
+  return { roles: Object.fromEntries(roles), withoutRestore };
+}
+
