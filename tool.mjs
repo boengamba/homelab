@@ -1,3 +1,4 @@
+import { pathToFileURL } from 'node:url';
 import { readFileSync } from 'node:fs';
 
 export function validate(devices) {
@@ -22,3 +23,7 @@ export function report(devices) {
   return { roles: Object.fromEntries(roles), withoutRestore };
 }
 
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const path = process.argv[2];
+  console.log(JSON.stringify(report(JSON.parse(readFileSync(path, 'utf8'))), null, 2));
+}
