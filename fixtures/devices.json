@@ -1,0 +1,1 @@
+[{"id":"spare","role":"test","address":"192.0.2.12","restore":"Rebuild from a local image and verify a fixture file"},{"id":"bench","role":"metrics","address":"192.0.2.25"}]
